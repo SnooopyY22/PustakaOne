@@ -1,0 +1,969 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Palet biru sesuai warna yang diminta (#0F4C82), dipakai konsisten
+     di seluruh dashboard admin & siswa. */
+  --p-primary: #0f4c82;
+  --p-primary-dark: #0b3a63;
+  --p-primary-soft: #e7eff8;
+  --p-accent: #3f79b8;
+  --p-accent-soft: #eaf2fb;
+  --p-bg: #f5f7fb;
+  --p-surface: #ffffff;
+  --p-text: #1c2733;
+  --p-muted: #6b7280;
+  --p-border: #e2e7f0;
+  --p-sidebar: #0a2540;
+  --p-sidebar-muted: #93a9c2;
+  --p-success: #16a34a;
+  --p-danger: #dc2626;
+  --p-radius: 14px;
+  --p-shadow: 0 8px 30px rgba(15, 76, 130, 0.1);
+}
+
+html, body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--p-bg);
+}
+
+body {
+  margin: 0;
+}
+
+/* App shell */
+vaadin-app-layout {
+  --vaadin-app-layout-drawer-width: 250px;
+  --vaadin-app-layout-navbar-offset-size: 68px;
+}
+
+vaadin-app-layout::part(drawer) {
+  background: var(--p-sidebar);
+  border-right: 0;
+  box-shadow: 8px 0 30px rgba(15, 23, 42, 0.08);
+}
+
+vaadin-app-layout::part(navbar) {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--p-border);
+  box-shadow: 0 2px 15px rgba(15, 23, 42, 0.04);
+}
+
+.app-header {
+  min-height: 68px;
+  padding: 0 22px;
+  gap: 10px;
+}
+
+.app-header vaadin-drawer-toggle {
+  color: var(--p-text);
+}
+
+.app-logo {
+  color: var(--p-text);
+  font-size: 20px !important;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 0 !important;
+}
+
+.app-logo-box {
+  gap: 4px;
+}
+
+.app-logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #fff;
+  overflow: hidden;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.app-logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.app-user-box {
+  gap: 8px;
+  margin-right: 6px;
+}
+
+.app-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--p-primary-soft);
+  color: var(--p-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.app-user {
+  color: var(--p-muted);
+  font-size: 13px;
+  font-weight: 500;
+  margin-right: 8px;
+}
+
+.app-logout {
+  border-radius: 10px;
+  color: var(--p-danger);
+  font-weight: 600;
+}
+
+.app-logout:hover {
+  background: #fef2f2;
+}
+
+.app-nav {
+  width: 100%;
+  padding: 18px 12px !important;
+  gap: 4px !important;
+}
+
+.app-nav::before {
+  content: "PUSTAKAONE";
+  display: block;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  padding: 8px 12px 22px;
+}
+
+.app-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  color: var(--p-sidebar-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.app-nav-link vaadin-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.app-nav-link:hover {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  transform: translateX(2px);
+}
+
+.app-nav-link[highlight] {
+  background: var(--p-primary);
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(15,76,130,.28);
+}
+
+/* Generic page layouts */
+vaadin-app-layout > .view,
+vaadin-app-layout > vaadin-vertical-layout {
+  background: var(--p-bg);
+}
+
+/* .app-nav lives inside the dark drawer (slot="drawer"), but it's still a direct
+   light-DOM child of vaadin-app-layout, so the generic rule above was also giving
+   it the light page background -- only as tall as the nav content itself, leaving
+   a leftover dark gap below the last link, and making the white hover text on
+   .app-nav-link invisible against that light background. Force it back to
+   transparent (so the dark --p-sidebar from the drawer part shows through) and
+   let it fill the full drawer height. */
+.app-nav {
+  background: transparent !important;
+  min-height: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+vaadin-vertical-layout {
+  color: var(--p-text);
+}
+
+vaadin-vertical-layout[theme~="spacing"],
+.page-content {
+  padding: 28px;
+}
+
+h1, h2, h3, h4 {
+  color: var(--p-text);
+  letter-spacing: -0.35px;
+}
+
+vaadin-grid {
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  overflow: hidden;
+  background: var(--p-surface);
+  box-shadow: var(--p-shadow);
+  width: 100%;
+}
+
+.dashboard-grid {
+  margin-top: 4px;
+}
+
+vaadin-grid::part(header-cell) {
+  background: #f9fafb;
+  color: #4b5563;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+vaadin-grid::part(body-cell) {
+  font-size: 13px;
+}
+
+vaadin-grid::part(row):hover {
+  background: #f8faff;
+}
+
+vaadin-button {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+vaadin-text-field,
+vaadin-password-field,
+vaadin-number-field,
+vaadin-date-picker,
+vaadin-combo-box,
+vaadin-select,
+vaadin-text-area {
+  --vaadin-input-field-border-radius: 10px;
+}
+
+vaadin-text-field::part(input-field),
+vaadin-password-field::part(input-field),
+vaadin-number-field::part(input-field),
+vaadin-date-picker::part(input-field),
+vaadin-combo-box::part(input-field),
+vaadin-select::part(input-field),
+vaadin-text-area::part(input-field) {
+  background: #fff;
+  /* PENTING: sebelumnya tidak ada border sama sekali di sini. Karena background field
+     ini (#fff) sama persis dengan background panel form (.admin-panel, var(--p-surface)
+     = putih), kotak inputnya jadi menyatu/tidak kelihatan sampai user klik ke dalamnya.
+     Border tipis ini yang bikin field selalu kelihatan jelas walau di atas panel putih. */
+  border: 1px solid var(--p-border);
+  box-shadow: none;
+}
+
+vaadin-text-field:focus-within::part(input-field),
+vaadin-password-field:focus-within::part(input-field),
+vaadin-number-field:focus-within::part(input-field),
+vaadin-date-picker:focus-within::part(input-field),
+vaadin-combo-box:focus-within::part(input-field),
+vaadin-select:focus-within::part(input-field),
+vaadin-text-area:focus-within::part(input-field) {
+  border-color: var(--p-primary);
+  box-shadow: 0 0 0 3px rgba(15,76,130,.12);
+}
+
+/* Dialogs and overlays */
+vaadin-dialog-overlay::part(overlay) {
+  border-radius: 18px;
+  box-shadow: 0 25px 70px rgba(15,23,42,.18);
+}
+
+vaadin-notification-card {
+  border-radius: 12px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  vaadin-app-layout {
+    --vaadin-app-layout-drawer-width: 280px;
+  }
+
+  .app-header {
+    padding: 0 12px;
+  }
+
+  .app-user {
+    display: none;
+  }
+
+  vaadin-vertical-layout[theme~="spacing"],
+  .page-content {
+    padding: 18px 14px;
+  }
+}
+
+
+/* Page surfaces and dashboard */
+.page-view {
+  width: 100%;
+  min-height: 100%;
+  padding: 30px !important;
+  gap: 18px;
+}
+
+.page-view > h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.page-view > h3 {
+  margin: 8px 0 0;
+  font-size: 17px;
+}
+
+.page-view > p {
+  color: var(--p-muted);
+  margin-top: -8px;
+}
+
+.dashboard-stats {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.stat-card {
+  flex: 1 1 160px;
+  min-width: 150px;
+  min-height: 105px;
+  padding: 18px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  box-shadow: var(--p-shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 35px rgba(15,23,42,.10);
+}
+
+.stat-card span {
+  color: var(--p-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-card h3 {
+  margin: 8px 0 0;
+  font-size: 27px;
+}
+
+.dashboard-grid {
+  width: 100%;
+}
+
+.page-view vaadin-upload {
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  background: #fafbff;
+}
+
+@media (max-width: 700px) {
+  .page-view {
+    padding: 18px 14px !important;
+  }
+}
+
+/* ============================================================
+   Online-library visual system: hero, filters, book/ebook cards
+   ============================================================ */
+
+.section-header {
+  width: 100%;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.section-count {
+  color: var(--p-muted);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--p-primary-soft);
+  color: var(--p-primary);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* Hero banner (dashboard / home) */
+.home-hero {
+  width: 100%;
+  padding: 34px 32px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 90% -10%, rgba(200,150,62,.28), transparent 45%),
+    linear-gradient(120deg, var(--p-primary) 0%, #1f6aa8 55%, var(--p-sidebar) 100%);
+  color: #fff;
+  box-shadow: 0 18px 45px rgba(15,68,55,.28);
+  overflow: hidden;
+  position: relative;
+}
+
+.home-hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+}
+
+.home-hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: .85;
+  margin: 0;
+}
+
+.home-hero h2 {
+  color: #fff !important;
+  margin: 6px 0 4px !important;
+  font-size: 28px !important;
+}
+
+.home-hero p {
+  color: rgba(255,255,255,.85) !important;
+  margin: 0 !important;
+  max-width: 560px;
+  font-size: 14px;
+}
+
+/* Stat pills row (reused, works on dark hero or light bg) */
+.stat-row {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.stat-pill {
+  flex: 1 1 150px;
+  min-width: 140px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.14);
+  backdrop-filter: blur(6px);
+}
+
+.stat-pill span:first-child {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  opacity: .8;
+}
+
+.stat-pill span:last-child {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 4px;
+  opacity: 1;
+}
+
+/* Search / filter toolbar */
+.catalog-toolbar {
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: flex-end !important;
+  gap: 12px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  padding: 18px 20px;
+  box-shadow: var(--p-shadow);
+}
+
+.catalog-toolbar vaadin-text-field {
+  flex: 1 1 260px;
+}
+
+.catalog-toolbar vaadin-combo-box {
+  flex: 0 1 220px;
+}
+
+/* Book / ebook grid */
+.book-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--p-shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(15,23,42,.14);
+}
+
+.book-cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(135deg, var(--p-primary-soft), var(--p-accent-soft));
+  overflow: hidden;
+}
+
+.book-cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+
+.book-card:hover .book-cover-wrap img {
+  transform: scale(1.05);
+}
+
+.book-cover-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--p-primary);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-align: center;
+  padding: 10px;
+}
+
+.book-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  background: rgba(255,255,255,.92);
+  color: var(--p-text);
+  box-shadow: 0 3px 10px rgba(15,23,42,.12);
+}
+
+.book-badge.badge-success { color: var(--p-success); }
+.book-badge.badge-danger { color: var(--p-danger); }
+.book-badge.badge-price {
+  left: auto;
+  right: 10px;
+  background: var(--p-primary);
+  color: #fff;
+}
+
+.book-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 14px;
+  flex: 1;
+}
+
+.book-kategori {
+  color: var(--p-primary);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.book-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--p-text);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 36px;
+}
+
+.book-author {
+  font-size: 12px;
+  color: var(--p-muted);
+  margin: 0;
+}
+
+.book-actions {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  gap: 6px;
+}
+
+.book-actions vaadin-button {
+  flex: 1;
+  font-size: 12px;
+  min-height: 34px;
+}
+
+.book-actions vaadin-button::part(label) {
+  white-space: nowrap;
+}
+
+.btn-primary-soft {
+  background: var(--p-primary) !important;
+  color: #fff !important;
+}
+
+.btn-primary-soft:hover {
+  background: var(--p-primary-dark) !important;
+}
+
+.btn-ghost {
+  background: var(--p-primary-soft) !important;
+  color: var(--p-primary) !important;
+}
+
+/* Empty state */
+.empty-state {
+  width: 100%;
+  padding: 50px 20px;
+  align-items: center !important;
+  text-align: center;
+  gap: 6px;
+  color: var(--p-muted);
+  background: var(--p-surface);
+  border: 1px dashed var(--p-border);
+  border-radius: var(--p-radius);
+}
+
+.empty-state-icon {
+  font-size: 34px;
+  color: var(--p-primary);
+  margin-bottom: 4px;
+}
+
+.empty-state strong {
+  color: var(--p-text);
+  font-size: 15px;
+}
+
+/* Book detail page */
+.detail-hero {
+  width: 100%;
+  gap: 26px;
+  flex-wrap: wrap;
+  align-items: flex-start !important;
+}
+
+.detail-cover {
+  flex: 0 0 220px;
+  width: 220px;
+  aspect-ratio: 3/4;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(15,23,42,.18);
+  background: linear-gradient(135deg, var(--p-primary-soft), var(--p-accent-soft));
+}
+
+.detail-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-info {
+  flex: 1 1 320px;
+  min-width: 260px;
+  gap: 6px !important;
+}
+
+.detail-info h2 {
+  margin: 0 0 2px !important;
+  font-size: 24px !important;
+}
+
+.detail-price {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--p-primary);
+  margin: 6px 0 !important;
+}
+
+@media (max-width: 700px) {
+  .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .home-hero {
+    padding: 24px 20px;
+  }
+  .detail-cover {
+    flex: 0 0 160px;
+    width: 160px;
+  }
+}
+
+/* ============================================================
+   Login page: split hero + form, using real book covers as backdrop
+   ============================================================ */
+
+.login-page {
+  min-height: 100vh;
+  padding: 0;
+  display: flex;
+  background: var(--p-bg);
+}
+
+.login-visual {
+  flex: 1 1 46%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 56px 48px;
+  position: relative;
+  color: #fff;
+  background: linear-gradient(135deg, var(--p-sidebar) 0%, var(--p-primary) 55%, #2a72ac 100%);
+  overflow: hidden;
+}
+
+.login-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.14), transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(255,255,255,.10), transparent 35%);
+}
+
+.login-visual > * {
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+
+.login-brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  overflow: hidden;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.login-brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.login-visual h1 {
+  color: #fff !important;
+  font-size: 34px !important;
+  line-height: 1.2 !important;
+  margin: 6px 0 !important;
+  max-width: 420px;
+}
+
+.login-visual p {
+  color: rgba(255,255,255,.85);
+  max-width: 400px;
+  font-size: 14.5px;
+  margin: 0;
+}
+
+.login-cover-strip {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.login-cover-strip img {
+  width: 74px;
+  height: 104px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+  transform: rotate(var(--r, 0deg));
+}
+
+.login-form-side {
+  flex: 1 1 54%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  background: rgba(255,255,255,.98);
+  border: 1px solid rgba(229,231,235,.9);
+  border-radius: 22px;
+  box-shadow: 0 25px 70px rgba(15,23,42,.10);
+}
+
+.login-title {
+  width: 100%;
+  text-align: left;
+  margin: 0 0 4px !important;
+  color: var(--p-text) !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+}
+
+.login-subtitle {
+  width: 100%;
+  margin: 0 0 10px !important;
+  color: var(--p-muted) !important;
+  font-size: 13.5px !important;
+}
+
+.login-field {
+  width: 100%;
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 8px;
+  min-height: 46px;
+  background: var(--p-primary);
+  color: #fff;
+}
+
+.login-button:hover {
+  background: var(--p-primary-dark);
+}
+
+@media (max-width: 900px) {
+  .login-visual {
+    display: none;
+  }
+  .login-form-side {
+    flex: 1 1 100%;
+  }
+}
+
+/* ============================================================
+   Admin panels: form card, toolbar, grid polish -- reuses the
+   same visual language as the student-facing pages above.
+   ============================================================ */
+
+.admin-panel {
+  width: 100%;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  box-shadow: var(--p-shadow);
+  padding: 20px 22px;
+  gap: 14px !important;
+}
+
+.admin-panel h3 {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700;
+  color: var(--p-text);
+}
+
+.admin-panel-row {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 14px !important;
+}
+
+.admin-panel-row > * {
+  flex: 1 1 200px;
+}
+
+.admin-actions {
+  gap: 8px !important;
+}
+
+.admin-actions vaadin-button {
+  min-height: 40px;
+  border-radius: 10px;
+}
+
+.admin-danger-btn {
+  color: var(--p-danger) !important;
+}
+
+/* Grid rows: rounded cover thumbnails, tidy spacing */
+.admin-panel vaadin-upload {
+  width: 100%;
+}
+
+.upload-field {
+  width: 100%;
+  gap: 6px !important;
+}
+
+.upload-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--p-text);
+}
+
+vaadin-grid img.admin-cover-thumb {
+  width: 34px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(15,23,42,.15);
+}
+
+@media (max-width: 700px) {
+  .admin-panel {
+    padding: 16px;
+  }
+}
